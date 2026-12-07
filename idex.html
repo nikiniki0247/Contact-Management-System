@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Manager Pro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>Contact<span class="brand-light">Flow</span></span>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a href="#" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#contacts" class="nav-item">
+                <span>♧</span> All Contacts
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">U</div>
+                <div>
+                    <h4>My Workspace</h4>
+                    <p>Personal Account</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+<header class="topbar">
+    <div>
+        <p class="breadcrumb">Workspace / Dashboard</p>
+        <h1>Dashboard</h1>
+    </div>
+
+    <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button">
+            <span id="themeIcon">☾</span>
+            <span id="themeLabel">Dark Mode</span>
+        </button>
+
+        <button class="primary-btn" onclick="openForm()">
+            + Add New Contact
+        </button>
+    </div>
+</header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-tag">CONTACT MANAGEMENT</span>
+                <h2>Your connections, <span>organized.</span></h2>
+                <p>Keep all your important contacts in one place.</p>
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Contacts</span>
+                    <span class="stat-icon purple">♧</span>
+                </div>
+                <h2 id="totalContacts">0</h2>
+                <p>Saved in your workspace</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Search Status</span>
+                    <span class="stat-icon blue">⌕</span>
+                </div>
+                <h2 id="searchStatus">Ready</h2>
+                <p>Find contacts instantly</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Storage</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2>Local</h2>
+                <p>Browser-based storage</p>
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contacts-section" id="contacts">
+
+            <div class="contacts-header">
+                <div>
+                    <h2>All Contacts</h2>
+                    <p>Manage and organize your connections.</p>
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name..."
+                        oninput="searchContacts()"
+                    >
+                </div>
+                <div class="contact-tools">
+
+    <select id="sortSelect" aria-label="Sort contacts">
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+    </select>
+
+    <button id="favoriteFilter" class="tool-btn" type="button">
+        ☆ Favorites
+    </button>
+
+    <button id="exportBtn" class="tool-btn" type="button">
+        ↓ Export CSV
+    </button>
+
+</div>
+            </div>
+
+            <div class="contact-table">
+
+                
+<div class="table-header">
+    <span>CONTACT</span>
+    <span>CONTACT DETAILS</span>
+    <span>ACTIONS</span>
+</div>
+
+
+                <div id="contactList">
+                    <div class="empty-state">
+                        <div class="empty-icon">♧</div>
+                        <h3>No contacts yet</h3>
+                        <p>Add your first contact to get started.</p>
+                        <button class="primary-btn" onclick="openForm()">
+                            + Add Contact
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>ContactFlow © 2026 · Contact Management System</p>
+            <p>Designed for simplicity.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal" id="contactModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-tag">CONTACT DETAILS</span>
+                <h2 id="formTitle">Add New Contact</h2>
+                <p>Enter the contact information below.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeForm()">×</button>
+        </div>
+
+        <form id="contactForm">
+
+            
+<input type="hidden" id="editIndex">
+
+<label for="contactName">Full Name</label>
+<input
+    type="text"
+    id="contactName"
+    placeholder="e.g. John Smith"
+    required
+>
+
+<label for="contactPhone">Phone Number</label>
+<input
+    type="tel"
+    id="contactPhone"
+    placeholder="e.g. 9876543210"
+    required
+>
+
+<label for="contactEmail">Email Address</label>
+<input
+    type="email"
+    id="contactEmail"
+    placeholder="e.g. john@email.com"
+>
+
+<label for="contactCategory">Contact Category</label>
+<select id="contactCategory" required>
+    <option value="Personal">Personal</option>
+    <option value="Family">Family</option>
+    <option value="Friends">Friends</option>
+    <option value="Work">Work</option>
+    <option value="Other">Other</option>
+</select>
+
+<div class="modal-actions">
+    <button type="button" class="cancel-btn" onclick="closeForm()">
+        Cancel
+    </button>
+
+    <button type="submit" class="primary-btn">
+        Save Contact
+    </button>
+</div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
